@@ -1,0 +1,104 @@
+/* File: css/styles.css */
+/* Modern, clean, responsive. Color scheme: Deep Blue (#0f4c81) + Soft Teal (#2bbbad) + Warm Accent (#ff7a59). */
+
+:root{
+  --bg:#ffffff;
+  --muted:#6b7280;
+  --accent:#ff7a59;
+  --brand:#0f4c81;
+  --teal:#2bbbad;
+  --max-width:1100px;
+  --radius:12px;
+  --gap:20px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color-scheme: light;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:linear-gradient(180deg,#f7fbff 0%, #ffffff 50%);
+  color:#0b2540;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Container */
+.container{max-width:var(--max-width);margin:0 auto;padding:24px}
+
+/* Header */
+.site-header{background:transparent;padding:12px 0;position:sticky;top:0;z-index:40}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:700;color:var(--brand);text-decoration:none;font-size:1.1rem}
+.brand .muted{color:var(--muted);font-weight:500;font-size:0.9rem;margin-left:6px}
+
+.main-nav{display:flex;gap:12px;align-items:center}
+.main-nav a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px}
+.main-nav a.btn-primary{background:var(--brand);color:white;padding:8px 12px}
+.nav-toggle{display:none;background:none;border:0;font-size:1.2rem}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin:24px 0;padding:28px;border-radius:18px;background:linear-gradient(90deg, rgba(15,76,129,0.06), rgba(43,187,173,0.03))}
+.hero h1{margin:0;font-size:2rem;color:var(--brand)}
+.lead{color:var(--muted);margin-top:10px}
+.hero-cta{margin-top:16px;display:flex;gap:12px}
+.btn-lg{background:var(--brand);color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none}
+.btn-outline{border:1px solid rgba(15,76,129,0.12);padding:10px 14px;border-radius:10px;color:var(--brand);text-decoration:none}
+
+/* Layout main + sidebar */
+.layout{display:grid;grid-template-columns:1fr 320px;gap:24px;margin-top:22px}
+.main-col{min-width:0}
+.sidebar{position:relative}
+
+/* Cards & Grid */
+.section-head{display:flex;justify-content:space-between;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(1,1fr);gap:20px;margin-top:14px}
+@media(min-width:880px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1200px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(12,36,60,0.06)}
+.card-thumb{width:100%;height:180px;object-fit:cover;display:block}
+.card-body{padding:14px}
+.card-body h3{margin:0 0 8px 0;font-size:1.05rem}
+.card-body p{margin:0;color:var(--muted);font-size:0.94rem}
+.meta{color:var(--muted);font-size:0.85rem;margin-bottom:8px}
+
+/* Sidebar cards */
+.card.small{padding:14px;display:block;margin-bottom:16px}
+.subscribe{display:flex;gap:8px}
+.subscribe input{flex:1;padding:8px;border-radius:8px;border:1px solid #e6eef6}
+.top-list{padding-left:18px;margin:8px 0}
+
+/* Ad placeholders */
+.ad-slot{background:#f4f8fb;border:1px dashed #dbeaf6;border-radius:10px;padding:12px;text-align:center;margin:16px 0}
+.ad-placeholder{color:var(--muted);font-size:0.95rem}
+
+/* Footer */
+.site-footer{padding:20px 0;margin-top:40px;border-top:1px solid #eef3f8;background:transparent}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;color:var(--muted)}
+.footer-nav a{margin-left:12px;color:var(--muted);text-decoration:none}
+
+/* Post styles */
+.breadcrumb{font-size:0.9rem;color:var(--muted);margin:10px 0}
+.post{background:white;padding:22px;border-radius:12px;box-shadow:0 8px 28px rgba(14,34,58,0.04)}
+.post-header h1{margin:0 0 8px 0}
+.post-hero{width:100%;border-radius:8px;margin-top:12px;object-fit:cover}
+.post-body{margin-top:18px}
+.post-body h2{color:var(--brand)}
+.cta-card{background:linear-gradient(90deg, rgba(43,187,173,0.06), rgba(255,122,89,0.03));padding:12px;border-radius:10px;margin:12px 0}
+
+/* related posts grid */
+.related-grid{display:flex;gap:12px}
+.related{display:block;text-decoration:none;color:inherit}
+.related img{width:220px;height:140px;object-fit:cover;border-radius:8px}
+
+/* Responsive */
+@media(max-width:880px){
+  .hero{grid-template-columns:1fr}
+  .layout{grid-template-columns:1fr}
+  .nav-toggle{display:inline-block}
+  .main-nav{display:none;flex-direction:column;background:white;position:absolute;right:24px;top:64px;padding:12px;border-radius:10px;box-shadow:0 6px 30px rgba(10,30,60,0.06)}
+  .main-nav.show{display:flex}
+}
